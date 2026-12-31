@@ -2,10 +2,19 @@ from collections import Counter
 from typing import Dict, List, Any, Tuple
 
 
+def _hashable_json(value):
+    if isinstance(value, dict):
+        items = sorted(value.items())
+        return ("object", tuple((k, _hashable_json(v)) for k, v in items))
+    if isinstance(value, list):
+        return ("array", tuple(_hashable_json(item) for item in value))
+    return value
+
+
 def _hashable_call(call: Dict[str, Any]) -> Tuple:
     return (
         call.get("tool_name"),
-        tuple(sorted(call.get("args", {}).items()))
+        _hashable_json(call.get("args", {}))
     )
 
 
