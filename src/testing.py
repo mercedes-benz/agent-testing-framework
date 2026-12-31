@@ -14,7 +14,7 @@ class Tester:
             data = json.load(f)
 
         results = []
-        tool_index = 0
+        tool_index = len(self.agent.tool_call_information)
 
         for item in data:
             calls, elapsed, tool_index, _ = await run_agent_on_prompt(
